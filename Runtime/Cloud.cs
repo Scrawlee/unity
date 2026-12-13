@@ -7,7 +7,8 @@ using UnityEngine;
 namespace Scrawlee
 {
     /// <summary>
-    /// Cloud data and rooms through Scrawlee, for WebGL builds. Every call
+    /// Cloud data, the cloud part of the Scrawlee SDK: values saved and shared
+    /// through Scrawlee, and rooms. For WebGL builds. Every call
     /// returns a <c>Task</c> and throws a <see cref="CloudException"/> when
     /// refused:
     /// <code>
@@ -146,6 +147,7 @@ namespace Scrawlee
                 return Task.FromException<object>(new CloudException("unavailable", "Cloud data works in a WebGL build only: open the Scrawl on Scrawlee, or use Build and Run."));
             var id = next++;
             cmd["id"] = id;
+            cmd["op"] = "cloud." + cmd["op"];
             var tcs = new TaskCompletionSource<object>();
             pending[id] = tcs;
             Post(cmd);
@@ -156,6 +158,7 @@ namespace Scrawlee
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
             if (!cmd.ContainsKey("id")) cmd["id"] = 0;
+            cmd["op"] = "cloud." + cmd["op"];
             ScrawleePost(Json.Write(cmd));
 #endif
         }
@@ -219,23 +222,23 @@ namespace Scrawlee
                     else tcs.SetException(CloudException.FromWire(Json.Field(m, "error")));
                     return;
                 }
-                case "watch":
+                case "cloud.watch":
                     if (watches.TryGetValue(Int(Json.Field(m, "w")), out var cb)) cb(Json.Field(m, "value"), Json.Field(m, "change"));
                     return;
-                case "room":
+                case "cloud.room":
                     if (rooms.TryGetValue(Int(Json.Field(m, "r")), out var room)) room.Receive(m);
                     return;
-                case "status":
+                case "cloud.status":
                     SetStatus(Json.Field(m, "status") as string);
                     return;
-                case "access":
+                case "cloud.access":
                     Me = Me.From(Json.Field(m, "me"));
                     AccessChanged?.Invoke(Me);
                     return;
-                case "erased":
+                case "cloud.erased":
                     Erased?.Invoke();
                     return;
-                case "error":
+                case "cloud.error":
                     Error?.Invoke(CloudException.FromWire(Json.Field(m, "error")));
                     return;
             }

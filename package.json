@@ -3,12 +3,19 @@
   "displayName": "Scrawlee SDK",
   "version": "0.1.0",
   "unity": "2021.3",
-  "description": "Cloud data and rooms for Scrawls: values saved and shared through Scrawlee, people connected at the same time. Works in WebGL builds.",
+  "description": "Talk to Scrawlee from a Unity WebGL build. Today: cloud data, values saved and shared through Scrawlee, and rooms, people connected at the same time.",
   "license": "MIT",
-  "documentationUrl": "https://www.scrawlee.com/docs",
+  "documentationUrl": "https://github.com/Scrawlee/unity#readme",
   "author": {
     "name": "Scrawlee",
     "url": "https://www.scrawlee.com"
   },
-  "keywords": ["scrawlee", "cloud", "multiplayer", "webgl"]
+  "keywords": [
+    "scrawlee",
+    "sdk",
+    "cloud",
+    "multiplayer",
+    "webgl"
+  ],
+  "changelogUrl": "https://github.com/Scrawlee/unity/blob/main/CHANGELOG.md"
 }

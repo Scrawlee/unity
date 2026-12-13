@@ -1,25 +1,25 @@
 # Scrawlee SDK for Unity
 
-Cloud data and rooms for Unity games published on [Scrawlee](https://www.scrawlee.com): values saved and shared through Scrawlee, and people connected at the same time. No server to run, no keys.
+Talk to [Scrawlee](https://www.scrawlee.com) from a Unity game published there. It is the [Scrawlee SDK](https://github.com/Scrawlee/SDK) for Unity: each part of the SDK is its own class in the `Scrawlee` namespace. Today: **cloud data** (`Cloud`), values saved and shared through Scrawlee, and rooms, people connected at the same time. More will come next to it.
 
-It works in **WebGL builds**: the package loads the [`scrawlee` package](https://github.com/Scrawlee/SDK) in the built page and talks to it, so everything that package documents applies (the same `scrawlee.yml`, rules, errors and modes).
+It works in **WebGL builds**: the package loads the SDK's `scrawlee` package in the built page and talks to it, so everything that package documents applies (for cloud data: the same `scrawlee.yml`, rules, errors and modes).
 
 > Preview: this first version has not been tried in every Unity version yet. Tell us what breaks in the issues.
 
 ## Install
 
 1. Window, Package Manager, **+**, Install package from git URL: `https://github.com/Scrawlee/unity.git` (Git must be installed on your computer).
-2. Put a `scrawlee.yml` in `Assets/` (`Assets/scrawlee.yml`), declaring your data and rooms: see [the package's documentation](https://github.com/Scrawlee/SDK#declare-your-data-scrawleeyml). WebGL builds copy it next to `index.html`.
+2. For cloud data: put a `scrawlee.yml` in `Assets/` (`Assets/scrawlee.yml`), declaring your data and rooms: see [the package's documentation](https://github.com/Scrawlee/SDK#declare-your-data-scrawleeyml). WebGL builds copy it next to `index.html`.
 
 Unity 2021.3 or newer. The WebAssembly64 option of recent Unity versions is not supported yet.
 
 ## Try it
 
-Use **Build And Run** with the WebGL platform: Unity serves the build on `localhost`, where the package runs its local mode. Data stays in that browser, each tab is another person (open two to try a room), the rules of your `scrawlee.yml` apply, and a small panel stands in for Scrawlee's consent panel.
+Use **Build And Run** with the WebGL platform: Unity serves the build on `localhost`, where cloud data runs in its local mode. Data stays in that browser, each tab is another person (open two to try a room), the rules of your `scrawlee.yml` apply, and a small panel stands in for Scrawlee's consent panel.
 
 In the editor or another platform nothing connects: `Cloud.Ready()` gives the mode `unavailable` and every other call throws with the code `unavailable`.
 
-## Use
+## Cloud data
 
 Calls return tasks and throw a `CloudException` (with a stable `Code`) when refused.
 
@@ -51,11 +51,12 @@ public class Best : MonoBehaviour
 
 The first write opens Scrawlee's consent panel. To open it at a moment you choose, call `await Cloud.Ask()`.
 
-### Values
+### Names
 
 | Package (JavaScript) | Unity |
 |---|---|
 | `cloud.ready()`, `cloud.ask()` | `Cloud.Ready()`, `Cloud.Ask()` |
+| `cloud.data(name)` | `Cloud.Data(name)` |
 | `data.get()`, `data.get({key, user})` | `Get<T>()`, `Get<T>(key, user)` |
 | `data.set(v)`, `data.set(key, v)` | `Set(v)`, `Set(key, v)` |
 | `data.add(n)`, `data.add(key, n)` | `Add(n)`, `Add(key, n)` |
@@ -92,9 +93,9 @@ room.Leave();
 
 ### Options
 
-`Cloud.Configure(new CloudOptions { ... })`, before any other call: `Mode` (`"local"` forces the local mode), `Config` (the `scrawlee.yml` text to use in the local mode), `Timeout`, `Site`, `Scrawl`, `Sdk` (where to load the package from).
+`Cloud.Configure(new CloudOptions { ... })`, before any other call: `Mode` (`"local"` forces the local mode), `Config` (the `scrawlee.yml` text to use in that mode), `Timeout`, `Site`, `Scrawl`, `Sdk` (where to load the package from).
 
-## Rules
+## Terms
 
 Read Scrawlee's terms: a Scrawl must not let people send each other hurtful, hateful or sexual content, harassment or contact details (a free chat is the example of what is not allowed), and may require signing in only if it cannot work without it.
 

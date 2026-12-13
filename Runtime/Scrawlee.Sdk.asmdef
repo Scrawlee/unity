@@ -1,8 +1,8 @@
 {
-    "name": "Scrawlee.Editor",
-    "rootNamespace": "Scrawlee.Editor",
+    "name": "Scrawlee.Sdk",
+    "rootNamespace": "Scrawlee",
     "references": [],
-    "includePlatforms": ["Editor"],
+    "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "autoReferenced": true,
