@@ -1,0 +1,14 @@
+{
+  "name": "com.scrawlee.sdk",
+  "displayName": "Scrawlee",
+  "version": "0.1.0",
+  "unity": "2021.3",
+  "description": "Cloud data and rooms for Scrawls: values saved and shared through Scrawlee, people connected at the same time. Works in WebGL builds.",
+  "license": "MIT",
+  "documentationUrl": "https://www.scrawlee.com/docs",
+  "author": {
+    "name": "Scrawlee",
+    "url": "https://www.scrawlee.com"
+  },
+  "keywords": ["scrawlee", "cloud", "multiplayer", "webgl"]
+}
