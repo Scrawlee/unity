@@ -1,4 +1,4 @@
-# Scrawlee for Unity
+# Scrawlee SDK for Unity
 
 Cloud data and rooms for Unity games published on [Scrawlee](https://www.scrawlee.com): values saved and shared through Scrawlee, and people connected at the same time. No server to run, no keys.
 
